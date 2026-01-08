@@ -1,0 +1,37 @@
+.card {
+  width: 300px;
+  height: 550px;
+  border: 1px solid black;
+  /* ombra */
+  box-shadow: 1px 3px 20px 0px #000000;
+  /* rendo la card un contenitore flessibile: in questo modo tutta la parte in eccesso
+  al di sotto del .cart-text diventa "spazio di manovra" */
+  display: flex;
+  flex-direction: column;
+}
+
+.card-text {
+  padding: 1em;
+  /* gli fornisco flex-grow: 1 in modo da fare "mangiare" a lui lo spazio viola di manovra
+  che risulta in eccesso nella card */
+  flex-grow: 1;
+  /* nonostante questo elemento sia già un flex child, lo rendiamo anche flex container
+  in modo da poter allineare come vogliamo i 3 elementi al suo interno */
+  display: flex;
+  /* ripristiniamo la verticalità del div */
+  flex-direction: column;
+  /* dobbiamo lavorare sulla verticale -> la flex-direction è column quindi la verticale è la main-axis */
+  /* -> lavoriamo con la proprietà flex che ordina sulla main-axis */
+  justify-content: space-between;
+}
+
+.card-text h4 {
+  margin-top: 0;
+}
+
+/* affianchiamo ora le card */
+main {
+  display: flex;
+  gap: 2em;
+  flex-wrap: wrap;
+}
